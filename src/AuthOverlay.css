@@ -1,0 +1,471 @@
+/* Hero Get Started Button — matches 00:00–00:01 of reference recording */
+.hero-get-started-btn {
+  position: absolute;
+  top: 565px;
+  left: 662px;
+  width: 252px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  background-color: #DFB56D;
+  color: #0D0D0D;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  z-index: 20;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.36s ease;
+}
+
+.hero-get-started-btn:hover {
+  background-color: #080808;
+  color: #DFB56D;
+}
+
+.hero-get-started-btn:focus-visible {
+  border-color: rgba(223, 181, 109, 0.7);
+}
+
+/* Authentication Card — state-driven translucent overlay above existing orbs */
+.auth-overlay-card {
+  position: absolute;
+  left: 535px;
+  top: 188px;
+  width: 555px;
+  height: 396px;
+  border-radius: 15px;
+  background-color: rgba(13, 13, 13, 0.62);
+  font-family: 'Inter', sans-serif;
+  overflow: hidden;
+  z-index: 25;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.36s ease,
+    height 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    top 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.auth-overlay-card.is-visible {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.auth-overlay-card.is-login {
+  top: 188px;
+  height: 396px;
+}
+
+.auth-overlay-card.is-signup {
+  top: 192px;
+  height: 459px;
+}
+
+/* Card Title — exact specification: Inter 400, 20px, -6% letter-spacing, #FFFFFF, top 28px, left 197px */
+.auth-card-title {
+  position: absolute;
+  top: 28px;
+  left: 197px;
+  width: 161px;
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: -0.06em;
+  line-height: 24px;
+  color: #FFFFFF;
+  text-align: center;
+  white-space: nowrap;
+  z-index: 3;
+}
+
+/* Cross-fading form panels inside the stationary card */
+.auth-form-panel {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0.28s ease;
+}
+
+.auth-form-panel.is-active {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition-delay: 0.05s;
+}
+
+/* Login Subtitle */
+.auth-card-subtitle {
+  margin: 60px 0 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: #D8AD65;
+  text-align: center;
+}
+
+/* Form layout wrappers */
+.auth-login-form {
+  padding: 13px 24px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-signup-form {
+  padding: 76px 24px 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-field-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.auth-login-form .auth-field-group + .auth-field-group {
+  margin-top: 19px;
+}
+
+.auth-signup-form .auth-field-group + .auth-field-group {
+  margin-top: 12px;
+}
+
+.auth-field-label {
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 15px;
+  color: #8F8C8C;
+  margin-bottom: 5px;
+  text-align: left;
+}
+
+.auth-input-wrapper {
+  position: relative;
+  width: 100%;
+  height: 33px;
+}
+
+.auth-input {
+  width: 100%;
+  height: 33px;
+  padding: 0 12px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: rgba(45, 45, 45, 0.48);
+  color: #F0EFEA;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 12.5px;
+  line-height: 31px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.auth-input.has-toggle {
+  padding-right: 40px;
+}
+
+.auth-input:hover {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.auth-input:focus {
+  border-color: rgba(223, 181, 109, 0.5);
+  background-color: rgba(50, 50, 50, 0.56);
+}
+
+/* Suppress native Edge/Windows password reveal button so only our eye toggle appears */
+.auth-input::-ms-reveal,
+.auth-input::-ms-clear {
+  display: none;
+}
+
+/* Preserve dark translucent aesthetic when browser autofills inputs */
+.auth-input:-webkit-autofill,
+.auth-input:-webkit-autofill:hover,
+.auth-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #F0EFEA;
+  -webkit-box-shadow: 0 0 0 1000px #1C1B1A inset;
+  transition: background-color 9999s ease-in-out 0s;
+}
+
+/* Password Eye Visibility Toggle */
+.auth-eye-toggle {
+  position: absolute;
+  top: 50%;
+  right: 11px;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: #8E8B8C;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.auth-eye-toggle:hover {
+  color: #D8D5CF;
+}
+
+.auth-eye-toggle:focus-visible {
+  outline: 1px solid rgba(223, 181, 109, 0.5);
+  border-radius: 4px;
+}
+
+/* Forgot Password Link */
+.auth-forgot-row {
+  margin-top: 17px;
+  display: flex;
+  justify-content: center;
+}
+
+.auth-forgot-btn {
+  border: none;
+  background: transparent;
+  padding: 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 11.5px;
+  line-height: 15px;
+  color: #D8AD65;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.auth-forgot-btn:hover {
+  color: #FFFFFF;
+}
+
+/* Inline validation / status feedback message (non-disruptive height) */
+.auth-feedback-msg {
+  min-height: 15px;
+  margin-top: 4px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 10.5px;
+  line-height: 14px;
+  text-align: center;
+  color: #E58C7A;
+}
+
+.auth-feedback-msg.is-info {
+  color: #D8AD65;
+}
+
+/* Primary Submit Button (Login / Create Account) */
+.auth-submit-btn {
+  width: 252px;
+  height: 34px;
+  margin: 4px auto 0;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background-color: #DFB56D;
+  color: #0D0D0D;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 11.5px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    border-color 0.25s ease,
+    opacity 0.2s ease;
+}
+
+.auth-submit-btn:hover:not(:disabled) {
+  background-color: #0A0A0A;
+  color: #DFB56D;
+}
+
+.auth-submit-btn:focus-visible {
+  border-color: rgba(223, 181, 109, 0.7);
+}
+
+.auth-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Secondary Switch Prompt ("Don't have an account? Sign up" / "Already have an account? Login") */
+.auth-switch-prompt {
+  margin: 12px 0 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: #8E8B8C;
+  text-align: center;
+}
+
+.auth-signup-form .auth-switch-prompt {
+  margin-top: 11px;
+}
+
+.auth-switch-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin-left: 3px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 16px;
+  color: #D8AD65;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.auth-switch-link:hover {
+  color: #FFFFFF;
+}
+
+/* Legal Terms Text */
+.auth-legal-text {
+  margin: 16px 0 0;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 9px;
+  line-height: 13px;
+  color: #8E8B8B;
+  text-align: center;
+}
+
+.auth-signup-form .auth-legal-text {
+  margin-top: 11px;
+}
+
+/* Temporary Frontend-Only Authenticated Success State */
+.auth-success-panel {
+  padding: 86px 36px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.auth-success-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(223, 181, 109, 0.45);
+  background-color: rgba(223, 181, 109, 0.1);
+  color: #DFB56D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+}
+
+.auth-success-heading {
+  margin: 0 0 6px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  color: #FFFFFF;
+}
+
+.auth-success-detail {
+  margin: 0 0 6px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 12.5px;
+  color: #D8AD65;
+}
+
+.auth-success-note {
+  margin: 0 0 24px;
+  max-width: 380px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 400;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #8E8B8C;
+}
+
+/* Smaller Viewports — preserve desktop fidelity at >=1140px, center & prevent overflow below */
+@media (max-width: 1139px) {
+  .auth-overlay-card {
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(555px, calc(100vw - 32px));
+    max-width: calc(100vw - 32px);
+  }
+
+  .auth-card-title {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .auth-submit-btn {
+    width: min(252px, 100%);
+  }
+}
+
+@media (max-width: 940px) {
+  .hero-get-started-btn {
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(252px, calc(100vw - 48px));
+  }
+}
+
+@media (max-width: 600px) {
+  .auth-overlay-card.is-login {
+    top: 132px;
+    height: auto;
+    min-height: 396px;
+    padding-bottom: 22px;
+  }
+
+  .auth-overlay-card.is-signup {
+    top: 124px;
+    height: auto;
+    min-height: 459px;
+    padding-bottom: 22px;
+  }
+
+  .auth-form-panel {
+    position: relative;
+    display: none;
+  }
+
+  .auth-form-panel.is-active {
+    display: block;
+  }
+
+  .auth-login-form,
+  .auth-signup-form {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}

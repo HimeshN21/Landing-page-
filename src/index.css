@@ -1,0 +1,26 @@
+/* Global reset — no margin, no padding, no box-sizing surprises */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Make html/body zero-margin so the canvas sits flush at the viewport origin */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: #000000;
+}
+
+/* Hide scrollbar — Chromium / Safari / Edge */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar — Firefox */
+html {
+  scrollbar-width: none;
+}
