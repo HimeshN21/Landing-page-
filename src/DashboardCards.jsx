@@ -61,21 +61,17 @@ const RULES = [
 
 const TAG_ROWS = [
   [
-    { label: 'FOMO', width: '76px', index: 0 },
-    { label: 'Revenge', width: '84px', index: 1 },
-    { label: 'Impatience', width: '92px', index: 2 },
+    { label: 'FOMO', width: '76px' },
+    { label: 'Revenge', width: '84px' },
+    { label: 'Impatience', width: '92px' },
   ],
   [
-    { label: 'Focused', width: '84px', index: 3 },
-    { label: 'MISPRICED ORDER', width: '129px', index: 4 },
+    { label: 'Focused', width: '84px' },
+    { label: 'MISPRICED ORDER', width: '129px' },
   ],
 ]
 
-const TOTAL_TAGS = 5
-
 function DashboardCards() {
-  const [isLabelCardHovered, setIsLabelCardHovered] = useState(false)
-  const [activeTagIndex, setActiveTagIndex] = useState(0)
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() =>
     typeof window !== 'undefined' && window.matchMedia
       ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -261,26 +257,6 @@ function DashboardCards() {
     mediaQuery.addEventListener('change', handleChange)
     return () => mediaQuery.removeEventListener('change', handleChange)
   }, [])
-
-  useEffect(() => {
-    if (!isLabelCardHovered || prefersReducedMotion) {
-      setActiveTagIndex(0)
-      return undefined
-    }
-
-    let intervalId
-    const startTimeoutId = window.setTimeout(() => {
-      setActiveTagIndex((prev) => (prev + 1) % TOTAL_TAGS)
-      intervalId = window.setInterval(() => {
-        setActiveTagIndex((prev) => (prev + 1) % TOTAL_TAGS)
-      }, 1100)
-    }, 420)
-
-    return () => {
-      window.clearTimeout(startTimeoutId)
-      if (intervalId) window.clearInterval(intervalId)
-    }
-  }, [isLabelCardHovered, prefersReducedMotion])
 
   return (
     <>
@@ -587,8 +563,6 @@ function DashboardCards() {
 
       {/* Right Card — Label the moment */}
       <div
-        onMouseEnter={() => setIsLabelCardHovered(true)}
-        onMouseLeave={() => setIsLabelCardHovered(false)}
         style={{
           position: 'absolute',
           left: '991.53px',
@@ -652,39 +626,18 @@ function DashboardCards() {
                   gap: rowIdx === 0 ? '9px' : '8px',
                 }}
               >
-                {row.map((tag) => {
-                  const isActive = tag.index === activeTagIndex
-                  const transitionDelay = isActive ? '60ms' : '0ms'
-                  return (
-                    <div
-                      key={tag.label}
-                      style={{
-                        width: tag.width,
-                        height: '37px',
-                        borderRadius: '999px',
-                        backgroundColor: isActive ? 'rgba(227, 188, 122, 0.045)' : '#0D0D0D',
-                        borderWidth: '1px',
-                        borderStyle: 'solid',
-                        borderColor: isActive ? '#E3BC7A' : '#222222',
-                        color: isActive ? '#E3BC7A' : '#A6A5A6',
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        fontFamily: "'Inter', sans-serif",
-                        fontWeight: 400,
-                        fontSize: '10.8px',
-                        letterSpacing: '0.01em',
-                        lineHeight: 1,
-                        whiteSpace: 'nowrap',
-                        transition: prefersReducedMotion
-                          ? 'none'
-                          : `border-color 500ms cubic-bezier(0.22, 1, 0.36, 1) ${transitionDelay}, color 500ms cubic-bezier(0.22, 1, 0.36, 1) ${transitionDelay}, background-color 500ms cubic-bezier(0.22, 1, 0.36, 1) ${transitionDelay}`,
-                      }}
-                    >
-                      {tag.label}
-                    </div>
-                  )
-                })}
+                {row.map((tag) => (
+                  <div
+                    key={tag.label}
+                    className="emotion-tag-pill"
+                    style={{
+                      width: tag.width,
+                      height: '37px',
+                    }}
+                  >
+                    {tag.label}
+                  </div>
+                ))}
               </div>
             ))}
           </div>
